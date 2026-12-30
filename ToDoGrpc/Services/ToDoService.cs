@@ -103,7 +103,7 @@ namespace ToDoGrpc.Services
                 throw new RpcException(new Status(StatusCode.NotFound, $"No Task With Id {request.Id}"));
 
             _dbcontext.Remove(toDoItem);
-            _dbcontext.SaveChangesAsync();
+            await _dbcontext.SaveChangesAsync();
 
             return await Task.FromResult(new DeleteToDoResponse
             { Id = request.Id });
